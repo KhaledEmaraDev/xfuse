@@ -59,6 +59,18 @@ Some canned golden images are checked into the repository, in the `resources`
 directory.  They contain a variety of file and directory types.  Run
 `scripts/mkimg.sh` to rebuild them.
 
+## pjdfstest
+
+On FreeBSD, run the POSIX filesystem test suite against xfuse with:
+
+```sh
+pkg install filesystems/pjdfstest
+scripts/pjdfstest.sh
+```
+
+The script requires root privileges and runs xfuse on a copy of the writable
+golden image.  CI runs this suite for both supported FreeBSD releases.
+
 ## Filesystem creation and checking (experimental)
 
 xfuse also includes two standalone tools that do not depend on xfsprogs:

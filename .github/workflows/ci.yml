@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         shell: freebsd {0}
         run: |
-          pkg install -y curl fusefs-libs pkgconf
+          pkg install -y curl fusefs-libs pkgconf zstd filesystems/pjdfstest
           kldload fusefs
           fetch https://sh.rustup.rs -o rustup.sh
           sh rustup.sh -y --profile=minimal --default-toolchain ${{ matrix.rust_version }}
@@ -47,6 +47,11 @@ jobs:
           # can exhaust mount table entries or leave stale mounts on FreeBSD VMs.
           # Serial execution avoids mount-point conflicts.
           cargo test -- --test-threads=1
+      - name: pjdfstest
+        shell: freebsd {0}
+        run: |
+          . $HOME/.cargo/env
+          scripts/pjdfstest.sh
       - name: No test is registered twice
         shell: freebsd {0}
         run: |
